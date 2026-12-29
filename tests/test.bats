@@ -77,6 +77,18 @@ _healthcheck_wait ()
 	unset output
 }
 
+@test "MySQL command names" {
+	[[ $SKIP == 1 ]] && skip
+
+	run docker exec "$NAME" mysql -uroot -proot -Ne 'SELECT 1'
+	[[ "$output" == "1" ]]
+	unset output
+
+	run docker exec "$NAME" mysqldump -uroot -proot default
+	[[ "$output" =~ "Dump completed" ]]
+	unset output
+}
+
 @test "Check variables" {
 	[[ $SKIP == 1 ]] && skip
 
